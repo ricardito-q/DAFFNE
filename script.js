@@ -143,5 +143,40 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateCountdown, 1000);
   setInterval(updateDays, 1000 * 60 * 60 * 6);
 
+  // Music controls: play/pause background music from local file `music.mp3`.
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  function updateMusicButton(paused){
+    if(!musicToggle) return;
+    musicToggle.textContent = paused ? '🔈' : '🔊';
+    musicToggle.setAttribute('aria-pressed', (!paused).toString());
+  }
+  if (bgMusic && musicToggle) {
+    // load saved preference
+    const saved = localStorage.getItem('bgMusicPlaying');
+    if (saved === 'true') {
+      bgMusic.play().then(()=>{ updateMusicButton(false); }).catch(()=>{ updateMusicButton(true); });
+    } else {
+      updateMusicButton(true);
+    }
+
+    musicToggle.addEventListener('click', async () => {
+      if (bgMusic.paused) {
+        try{
+          await bgMusic.play();
+          localStorage.setItem('bgMusicPlaying','true');
+          updateMusicButton(false);
+        } catch (e) {
+          updateMusicButton(true);
+          // autoplay may be blocked — user must interact
+        }
+      } else {
+        bgMusic.pause();
+        localStorage.setItem('bgMusicPlaying','false');
+        updateMusicButton(true);
+      }
+    });
+  }
+
   // No date input UI — relationshipStart is loaded from storage or defaults to Dec 4 most recent
 });

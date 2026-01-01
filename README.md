@@ -47,3 +47,10 @@ git push -u origin main
 Notas:
 - Asegúrate de usar el nombre correcto del repo y de que el repo exista antes de hacer `git push`.
 - Si prefieres que yo prepare y haga el `git`/`push` por ti, tendrás que proporcionarme acceso al repositorio (o subir el zip). Puedo guiarte paso a paso si lo prefieres.
+
+Agregar música de fondo
+----------------------
+
+Puedes añadir un archivo `music.mp3` en la carpeta del proyecto (`c:\xampp\htdocs\diciembre`). El proyecto incluye un botón flotante en la esquina inferior derecha para reproducir/pausar la música. Ten en cuenta que muchos navegadores bloquean la reproducción automática con sonido hasta que el usuario interactúe con la página, por lo que es normal que tengas que pulsar el botón para iniciar la reproducción.
+
+Si quieres que incluya una pista por defecto en el repo, súbela aquí o dime y la añado (ten en cuenta derechos de autor si la pista no es tuya).
